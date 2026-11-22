@@ -1,0 +1,37 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { getPublishedPosts, url, asset, formatDate, excerpt } from '../../lib/utils';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return posts.map((post, i) => ({
+    params: { slug: post.id },
+    props: { post, newer: posts[i - 1], older: posts[i + 1] },
+  }));
+}
+const { post, newer, older } = Astro.props;
+const { Content } = await render(post);
+const cover = asset(post.data.cover);
+---
+<Base title={post.data.title} description={post.data.description || excerpt(post.body)} image={cover}>
+  <article>
+    <header class="post-header">
+      <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+      <h1>{post.data.title}{post.data.draft && <span class="draft-badge">下書き</span>}</h1>
+      {post.data.tags.length > 0 && (
+        <ul class="tags">
+          {post.data.tags.map((t) => <li><a href={url(`/tags/${encodeURIComponent(t)}/`)}>#{t}</a></li>)}
+        </ul>
+      )}
+    </header>
+    {cover && <img class="cover" src={cover} alt="" />}
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+  <nav class="post-nav" aria-label="前後の記事">
+    {older && <a class="prev" href={url(`/posts/${older.id}/`)}><small>← 前の記事</small>{older.data.title}</a>}
+    {newer && <a class="next" href={url(`/posts/${newer.id}/`)}><small>次の記事 →</small>{newer.data.title}</a>}
+  </nav>
+</Base>

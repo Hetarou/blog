@@ -1,0 +1,22 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { url, formatDate, excerpt } from '../lib/utils';
+interface Props { posts: CollectionEntry<'posts'>[] }
+const { posts } = Astro.props;
+---
+{posts.length === 0 ? (
+  <p>まだ記事がありません。</p>
+) : (
+  <ul class="post-list">
+    {posts.map((post) => (
+      <li class="post-item">
+        <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+        <h2>
+          <a href={url(`/posts/${post.id}/`)}>{post.data.title}</a>
+          {post.data.draft && <span class="draft-badge">下書き</span>}
+        </h2>
+        <p>{post.data.description || excerpt(post.body)}</p>
+      </li>
+    ))}
+  </ul>
+)}

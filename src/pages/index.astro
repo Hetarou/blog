@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import PostList from '../components/PostList.astro';
+import site from '../data/site.json';
+import { getPublishedPosts } from '../lib/utils';
+const posts = await getPublishedPosts();
+---
+<Base>
+  <p class="intro">{site.description}</p>
+  <PostList posts={posts} />
+</Base>
