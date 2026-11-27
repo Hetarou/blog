@@ -1,12 +1,12 @@
 {
-  "title": "ひびのこと",
-  "description": "日々のできごとや、考えたことを綴る小さなブログです。",
-  "author": "わたし",
+  "title": "Heta.Log();",
+  "description": "大体日報ページ\n考えてることを頑張って言語化するための場所でもある",
+  "author": "へたろう",
   "theme": {
-    "accent": "#b5532f",
+    "accent": "#7a7371",
     "background": "#faf7f2",
-    "font": "serif",
+    "font": "sans",
     "fontSize": "normal",
-    "darkMode": "auto"
+    "darkMode": "light"
   }
 }
