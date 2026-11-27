@@ -13,9 +13,38 @@ const fullTitle = title ? `${title} | ${site.title}` : site.title;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const path = Astro.url.pathname.replace(/\/$/, '');
 const isActive = (p: string) => path === url(p).replace(/\/$/, '');
+
+// 管理画面の「サイト設定 → デザイン」の値をCSSに反映
+const theme = { accent: '#b5532f', background: '#faf7f2', font: 'serif', fontSize: 'normal', darkMode: 'auto', ...(site as any).theme };
+const isColor = (c: string) => /^#[0-9a-fA-F]{3,8}$/.test(c);
+const accent = isColor(theme.accent) ? theme.accent : '#b5532f';
+const background = isColor(theme.background) ? theme.background : '#faf7f2';
+const sizes: Record<string, string> = { small: '0.95rem', normal: '1.05rem', large: '1.18rem' };
+const themeCss = `
+html:root {
+  --accent: ${accent};
+  --accent-soft: color-mix(in srgb, ${accent} 14%, ${background});
+  --bg: ${background};
+  --line: color-mix(in srgb, #2b2724 12%, ${background});
+  --prose-size: ${sizes[theme.fontSize] ?? sizes.normal};
+  ${theme.font === 'sans' ? "--serif: var(--sans);" : ''}
+}
+html:root[data-theme='dark'] {
+  --accent: color-mix(in srgb, ${accent} 65%, white);
+  --accent-soft: color-mix(in srgb, ${accent} 22%, #1c1a18);
+  --bg: #1c1a18; --line: #3a3531;
+}
+@media (prefers-color-scheme: dark) {
+  html:root:not([data-theme]) {
+    --accent: color-mix(in srgb, ${accent} 65%, white);
+    --accent-soft: color-mix(in srgb, ${accent} 22%, #1c1a18);
+    --bg: #1c1a18; --line: #3a3531;
+  }
+}`;
+const forcedTheme = theme.darkMode === 'light' || theme.darkMode === 'dark' ? theme.darkMode : undefined;
 ---
 <!doctype html>
-<html lang="ja">
+<html lang="ja" data-theme={forcedTheme} data-forced={forcedTheme ? '' : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -32,8 +61,10 @@ const isActive = (p: string) => path === url(p).replace(/\/$/, '');
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet" />
+    <style set:html={themeCss}></style>
     <script is:inline>
       try {
+        if (document.documentElement.hasAttribute('data-forced')) throw 0;
         const t = localStorage.getItem('theme');
         if (t) document.documentElement.dataset.theme = t;
       } catch (e) {}
@@ -47,7 +78,7 @@ const isActive = (p: string) => path === url(p).replace(/\/$/, '');
           <a href={url('/')} aria-current={isActive('/') ? 'page' : undefined}>記事</a>
           <a href={url('/tags/')} aria-current={isActive('/tags') ? 'page' : undefined}>タグ</a>
           <a href={url('/about/')} aria-current={isActive('/about') ? 'page' : undefined}>このブログについて</a>
-          <button class="theme-toggle" type="button" aria-label="明暗を切り替え" title="明暗を切り替え">◐</button>
+          {!forcedTheme && <button class="theme-toggle" type="button" aria-label="明暗を切り替え" title="明暗を切り替え">◐</button>}
         </nav>
       </div>
     </header>

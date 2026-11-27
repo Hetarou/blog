@@ -59,6 +59,35 @@ collections:
           - { name: title, label: ブログ名, widget: string }
           - { name: description, label: ブログの説明, widget: text }
           - { name: author, label: 著者名, widget: string }
+          - name: theme
+            label: デザイン
+            widget: object
+            fields:
+              - { name: accent, label: アクセントカラー（リンクや引用の色）, widget: color, default: "#b5532f" }
+              - { name: background, label: 背景色（明るい表示のとき）, widget: color, default: "#faf7f2" }
+              - name: font
+                label: 本文のフォント
+                widget: select
+                default: serif
+                options:
+                  - { label: 明朝体（やわらかく上品）, value: serif }
+                  - { label: ゴシック体（すっきり読みやすい）, value: sans }
+              - name: fontSize
+                label: 本文の文字の大きさ
+                widget: select
+                default: normal
+                options:
+                  - { label: 小さめ, value: small }
+                  - { label: ふつう, value: normal }
+                  - { label: 大きめ, value: large }
+              - name: darkMode
+                label: 明るさ（ダークモード）
+                widget: select
+                default: auto
+                options:
+                  - { label: 見る人の設定に合わせる（切り替えボタンあり）, value: auto }
+                  - { label: いつも明るい表示, value: light }
+                  - { label: いつも暗い表示, value: dark }
 `.trimStart();
 
   return new Response(yml, { headers: { 'Content-Type': 'text/yaml; charset=utf-8' } });

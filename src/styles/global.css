@@ -92,7 +92,7 @@ main { padding: 3rem 0 4rem; }
 .post-header h1 { font-family: var(--serif); font-size: 1.9rem; line-height: 1.5; margin: 0.3rem 0 0; }
 .cover { margin: 0 0 2.5rem; }
 
-.prose { font-family: var(--serif); font-size: 1.05rem; line-height: 2.1; }
+.prose { font-family: var(--serif); font-size: var(--prose-size, 1.05rem); line-height: 2.1; }
 .prose p { margin: 0 0 1.6em; }
 .prose h2 { font-size: 1.35rem; margin: 2.6em 0 1em; padding-bottom: 0.3em; border-bottom: 1px solid var(--line); }
 .prose h3 { font-size: 1.15rem; margin: 2em 0 0.8em; }
@@ -127,6 +127,6 @@ main { padding: 3rem 0 4rem; }
 
 @media (max-width: 480px) {
   .post-header h1 { font-size: 1.55rem; }
-  .prose { font-size: 1rem; }
+  .prose { font-size: calc(var(--prose-size, 1.05rem) * 0.95); }
   main { padding: 2rem 0 3rem; }
 }

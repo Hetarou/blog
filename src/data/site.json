@@ -1,5 +1,12 @@
 {
   "title": "ひびのこと",
   "description": "日々のできごとや、考えたことを綴る小さなブログです。",
-  "author": "わたし"
+  "author": "わたし",
+  "theme": {
+    "accent": "#b5532f",
+    "background": "#faf7f2",
+    "font": "serif",
+    "fontSize": "normal",
+    "darkMode": "auto"
+  }
 }
