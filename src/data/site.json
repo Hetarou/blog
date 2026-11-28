@@ -8,6 +8,5 @@
     "font": "sans",
     "fontSize": "normal",
     "darkMode": "light"
-  },
-  "commentsApi": "https://blog-comments.hetarou.workers.dev"
+  }
 }

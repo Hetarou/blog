@@ -1,8 +1,8 @@
 ---
-import site from '../data/site.json';
+import comments from '../data/comments.json';
 interface Props { slug: string }
 const { slug } = Astro.props;
-const api = ((site as any).commentsApi || '').replace(/\/$/, '');
+const api = (comments.api || '').replace(/\/$/, '');
 ---
 {api && (
   <section class="comments" data-api={api} data-slug={slug}>
