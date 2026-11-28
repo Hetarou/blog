@@ -1,6 +1,7 @@
 ---
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import Comments from '../../components/Comments.astro';
 import { getPublishedPosts, url, asset, formatDate, excerpt } from '../../lib/utils';
 
 export async function getStaticPaths() {
@@ -30,8 +31,9 @@ const cover = asset(post.data.cover);
       <Content />
     </div>
   </article>
-  <nav class="post-nav" aria-label="前後の記事">
+  {(older || newer) && <nav class="post-nav" aria-label="前後の記事">
     {older && <a class="prev" href={url(`/posts/${older.id}/`)}><small>← 前の記事</small>{older.data.title}</a>}
     {newer && <a class="next" href={url(`/posts/${newer.id}/`)}><small>次の記事 →</small>{newer.data.title}</a>}
-  </nav>
+  </nav>}
+  <Comments slug={post.id} />
 </Base>

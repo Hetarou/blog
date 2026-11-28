@@ -1,0 +1,12 @@
+name = "blog-comments"
+main = "src/index.js"
+compatibility_date = "2025-11-01"
+
+[vars]
+# コメントを受け付けるブログのURL（カンマ区切りで複数可）
+ALLOWED_ORIGINS = "https://hetarou.github.io,http://localhost:4321"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "blog-comments"
+database_id = "REPLACE_WITH_DATABASE_ID"

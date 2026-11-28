@@ -1,0 +1,96 @@
+---
+import site from '../data/site.json';
+interface Props { slug: string }
+const { slug } = Astro.props;
+const api = ((site as any).commentsApi || '').replace(/\/$/, '');
+---
+{api && (
+  <section class="comments" data-api={api} data-slug={slug}>
+    <h2>コメント</h2>
+    <ol class="comment-list" aria-live="polite"><li class="comment-empty">読み込み中…</li></ol>
+    <form class="comment-form">
+      <label>お名前（空欄なら「名無しさん」）
+        <input name="name" maxlength="40" autocomplete="nickname" />
+      </label>
+      <label>コメント
+        <textarea name="body" rows="4" maxlength="2000" required></textarea>
+      </label>
+      <label class="hp" aria-hidden="true">ウェブサイト
+        <input name="website" tabindex="-1" autocomplete="off" />
+      </label>
+      <div class="comment-actions">
+        <button type="submit">送信する</button>
+        <span class="comment-status" role="status"></span>
+      </div>
+      <p class="comment-note">コメントは確認後に表示されます。</p>
+    </form>
+  </section>
+)}
+
+<script>
+  document.querySelectorAll<HTMLElement>('.comments').forEach((root) => {
+    const api = root.dataset.api!;
+    const slug = root.dataset.slug!;
+    const list = root.querySelector('.comment-list')!;
+    const form = root.querySelector<HTMLFormElement>('.comment-form')!;
+    const status = root.querySelector('.comment-status')!;
+    const button = form.querySelector('button')!;
+    const fmt = new Intl.DateTimeFormat('ja-JP', { dateStyle: 'medium', timeStyle: 'short' });
+
+    async function load() {
+      try {
+        const r = await fetch(`${api}/api/comments?slug=${encodeURIComponent(slug)}`);
+        const { comments } = await r.json();
+        list.replaceChildren();
+        if (!comments.length) {
+          const li = document.createElement('li');
+          li.className = 'comment-empty';
+          li.textContent = 'まだコメントはありません。';
+          list.append(li);
+          return;
+        }
+        for (const c of comments) {
+          const li = document.createElement('li');
+          li.className = 'comment';
+          const meta = document.createElement('div');
+          meta.className = 'comment-meta';
+          const name = document.createElement('strong');
+          name.textContent = c.name;
+          const time = document.createElement('time');
+          time.textContent = fmt.format(new Date(c.created_at));
+          meta.append(name, time);
+          const body = document.createElement('p');
+          body.textContent = c.body;
+          li.append(meta, body);
+          list.append(li);
+        }
+      } catch {
+        list.innerHTML = '<li class="comment-empty">コメントを読み込めませんでした。</li>';
+      }
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
+      button.disabled = true;
+      status.textContent = '送信中…';
+      try {
+        const r = await fetch(`${api}/api/comments`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ...data, slug }),
+        });
+        const res = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error(res.error || '送信できませんでした');
+        form.reset();
+        status.textContent = 'ありがとうございます！確認後に表示されます。';
+      } catch (err) {
+        status.textContent = (err as Error).message;
+      } finally {
+        button.disabled = false;
+      }
+    });
+
+    load();
+  });
+</script>
