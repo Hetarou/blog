@@ -22,7 +22,7 @@ const api = (comments.api || '').replace(/\/$/, '');
         <button type="submit">送信する</button>
         <span class="comment-status" role="status"></span>
       </div>
-      <p class="comment-note">コメントは確認後に表示されます。</p>
+      <p class="comment-note">不適切なコメントは削除することがあります。</p>
     </form>
   </section>
 )}
@@ -83,7 +83,12 @@ const api = (comments.api || '').replace(/\/$/, '');
         const res = await r.json().catch(() => ({}));
         if (!r.ok) throw new Error(res.error || '送信できませんでした');
         form.reset();
-        status.textContent = 'ありがとうございます！確認後に表示されます。';
+        if (res.pending) {
+          status.textContent = 'ありがとうございます！確認後に表示されます。';
+        } else {
+          status.textContent = 'コメントを投稿しました。ありがとうございます！';
+          await load();
+        }
       } catch (err) {
         status.textContent = (err as Error).message;
       } finally {

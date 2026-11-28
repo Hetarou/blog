@@ -57,10 +57,12 @@ export default {
         ).bind(ipHash, since).first();
         if (recent && recent.n >= 3) return json({ error: '少し時間をおいてから投稿してください' }, 429, cors);
 
+        // REQUIRE_APPROVAL = "true" のときだけ承認制。それ以外は投稿後すぐ表示
+        const pending = env.REQUIRE_APPROVAL === 'true';
         await env.DB.prepare(
-          'INSERT INTO comments (slug, name, body, created_at, approved, ip_hash) VALUES (?, ?, ?, ?, 0, ?)',
-        ).bind(slug, name, body, new Date().toISOString(), ipHash).run();
-        return json({ ok: true, pending: true }, 200, cors);
+          'INSERT INTO comments (slug, name, body, created_at, approved, ip_hash) VALUES (?, ?, ?, ?, ?, ?)',
+        ).bind(slug, name, body, new Date().toISOString(), pending ? 0 : 1, ipHash).run();
+        return json({ ok: true, pending }, 200, cors);
       }
 
       // --- 管理 ---

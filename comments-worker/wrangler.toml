@@ -3,6 +3,8 @@ main = "src/index.js"
 compatibility_date = "2025-11-01"
 
 [vars]
+# "true" にすると、管理ページで承認したコメントだけ表示する承認制になります
+REQUIRE_APPROVAL = "false"
 # コメントを受け付けるブログのURL（カンマ区切りで複数可）
 ALLOWED_ORIGINS = "https://hetarou.github.io,http://localhost:4321"
 
