@@ -9,4 +9,4 @@ ALLOWED_ORIGINS = "https://hetarou.github.io,http://localhost:4321"
 [[d1_databases]]
 binding = "DB"
 database_name = "blog-comments"
-database_id = "REPLACE_WITH_DATABASE_ID"
+database_id = "9f94008a-8041-4e59-b619-4c905c33924c"

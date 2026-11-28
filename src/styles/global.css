@@ -62,7 +62,7 @@ img { max-width: 100%; height: auto; border-radius: 6px; }
 main { padding: 3rem 0 4rem; }
 
 /* intro */
-.intro { margin-bottom: 3rem; color: var(--muted); font-family: var(--serif); }
+.intro { margin-bottom: 3rem; color: var(--muted); font-family: var(--serif); white-space: pre-line; }
 
 /* post list */
 .post-list { list-style: none; margin: 0; padding: 0; }
