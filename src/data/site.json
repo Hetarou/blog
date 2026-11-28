@@ -9,5 +9,5 @@
     "fontSize": "normal",
     "darkMode": "light"
   },
-  "commentsApi": ""
+  "commentsApi": "https://blog-comments.hetarou.workers.dev"
 }
